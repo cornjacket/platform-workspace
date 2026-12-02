@@ -9,9 +9,13 @@ v0.1.0.
 
 ## Tracked repos
 
-_No repos tracked yet._ Register the first one with
-`make add-repo ARGS="<url>"` — it clones the repo, writes the
-entry, seeds its plan slot, and injects the commit kernel.
+| repo | what it is | where |
+|---|---|---|
+| **platform-docs** | docs for the cornjacket-platform | `platform-docs/` |
+| **platform-services** | platform services related code and documentation | `platform-services/` |
+| **platform-infra** | platform-infra IaC | `platform-infra/` |
+
+_3 tracked._
 
 ## Daily dashboard
 

@@ -91,4 +91,25 @@
 #       parent_repo_path: my-lib
 #       tags: [lib, worktree]
 
-repos: []
+repos:
+  - name: platform-docs
+    url: https://github.com/cornjacket/platform-docs
+    path: platform-docs
+    type: standard
+    branch: main
+    description: "docs for the cornjacket-platform"
+    routine_registered: false
+  - name: platform-services
+    url: https://github.com/cornjacket/platform-services
+    path: platform-services
+    type: standard
+    branch: main
+    description: "platform services related code and documentation"
+    routine_registered: false
+  - name: platform-infra
+    url: https://github.com/cornjacket/platform-infra
+    path: platform-infra
+    type: standard
+    branch: main
+    description: "platform-infra IaC"
+    routine_registered: false
