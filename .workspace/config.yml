@@ -1,0 +1,47 @@
+# config.yml — this workspace's identity.
+#
+# CONTENT: seeded once by `setup.sh`, then it is yours. `update.sh` never
+# overwrites it — it is where the generator RECOVERS the workspace name (so a
+# directory rename does not break regeneration).
+#
+#   name              the workspace name; substituted into CLAUDE.md
+#   git_author        one or more emails; filters `git log --author` so the
+#                     summary is scoped to YOU. The status run hard-fails on an
+#                     unresolved placeholder — the remote routine has no ambient
+#                     git identity to fall back on.
+#   generator_version the create-git-workspace version that stamped this
+#                     workspace (canonical; CLAUDE.md carries a derived echo).
+#   routine_url       OPTIONAL. The Claude /schedule routine that runs the daily
+#                     status job for this workspace. Creating that routine is a
+#                     manual step (status-guide.md §5.1); paste its URL here and
+#                     run `make readme` so the roster block links it instead of
+#                     saying "not set up yet".
+#   run_retention_days OPTIONAL. Days an ENDED work-start run's folder is kept
+#                     before `make runs-clean ARGS=--yes` may delete it
+#                     (dispatch decision 24). Default 30. 0 = every ended run.
+#   run_watch_interval_seconds OPTIONAL. Seconds between two redraws of
+#                     `make runs ARGS=--watch` (dispatch 011). Default 10.
+#   run_age_limit_minutes OPTIONAL. The watch view flags a `running` or
+#                     `waiting` run older than this. Default 60.
+#   run_max_open      OPTIONAL. How many work-start runs may be open at once,
+#                     across all repos (dispatch 010). A run is open until
+#                     `make run-end` ends it, in any state. At the limit,
+#                     `make start-work` refuses. Default 2.
+#   run_recent_minutes OPTIONAL. The watch view marks a `finished` run younger
+#                     than this as `new`, and dims an older one. Default 120.
+#                     The push alert uses run_age_limit_minutes too.
+#   run_alert_interval_seconds OPTIONAL. Seconds between two checks of the
+#                     push alert's launchd job (`make runs-alert-install`,
+#                     dispatch 011). Default 180. Reinstall after a change.
+
+name: platform-workspace
+git_author:
+  - taylor.david.ray@gmail.com
+generator_version: 0.1.0
+# routine_url: https://claude.ai/code/routines/trig_...
+# run_retention_days: 30
+# run_watch_interval_seconds: 10
+# run_age_limit_minutes: 60
+# run_max_open: 2
+# run_recent_minutes: 120
+# run_alert_interval_seconds: 180
